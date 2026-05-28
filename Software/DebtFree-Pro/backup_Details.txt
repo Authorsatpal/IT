@@ -1,0 +1,12 @@
+
+Take backup from postgres 
+DATE=$(date +%F)
+sudo -u postgres  pg_dump debtfree_pro > db_$DATE.sql
+
+
+restore the same DB
+First Create the data base 
+sudo -u postgres createdb debtfree_pro 
+
+Then restore from backup database
+sudo -u postgres psql debtfree < db_$DATE.sql
